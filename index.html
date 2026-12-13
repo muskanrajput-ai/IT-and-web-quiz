@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* Base typography and strict anti-selection / anti-capture protection */
+        /* Typography and silent anti-selection / anti-capture protection */
         html, body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             -webkit-user-select: none;
@@ -20,7 +20,7 @@
             overscroll-behavior: none;
         }
 
-        /* Allow typing inside form inputs and admin controls */
+        /* Allow text input and selection inside form fields, modals, and answer key review */
         input, textarea, select, button, [data-allow-select="true"] {
             -webkit-user-select: text;
             -moz-user-select: text;
@@ -29,39 +29,38 @@
             -webkit-touch-callout: default;
         }
 
-        /* Deter print/screen capture if print dialog is ever invoked */
         @media print {
             body * {
                 display: none !important;
             }
             body::after {
-                content: "Screen capture and printing are disabled during assessment.";
+                content: "Printing and screen capture are disabled during this assessment.";
                 display: block;
-                padding: 40px;
-                font-size: 18px;
+                padding: 36px;
+                font-size: 16px;
                 font-weight: 700;
             }
         }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+<body class="bg-[#fefce8] text-[#111827] min-h-screen flex flex-col">
 
-    <!-- Top Header Bar -->
-    <header class="bg-[#1e1b4b] text-white shadow-md border-b border-indigo-950">
+    <!-- Top Header Bar in Deep Forest Emerald (#064e3b) -->
+    <header class="bg-[#064e3b] text-white shadow-sm border-b border-[#043b2c]">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-[#0d9488] flex items-center justify-center font-extrabold text-sm shrink-0 shadow">
-                    BCA
-                </div>
+            <div class="min-w-0">
                 <h1 class="text-base sm:text-xl font-extrabold tracking-tight truncate">
                     BCA Fourth Semester in IT and Web
                 </h1>
+                <p class="text-xs sm:text-sm text-emerald-100 font-medium truncate">
+                    Topic: HTML Tables, Cellpadding, Cellspacing &amp; Box Coloring
+                </p>
             </div>
 
             <button
                 type="button"
-                onclick="openAdminModal()"
-                class="shrink-0 bg-white/10 hover:bg-white/20 active:bg-white/25 text-white border border-white/20 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer"
+                onclick="openAdminLoginModal()"
+                class="shrink-0 bg-white text-[#064e3b] hover:bg-[#fffbeb] active:bg-emerald-100 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-xs transition cursor-pointer"
             >
                 Admin
             </button>
@@ -69,116 +68,114 @@
     </header>
 
     <!-- Main Assessment Workspace -->
-    <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col justify-center">
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
 
-        <!-- 1. Student Entry Form (No rule walls on entry screen) -->
-        <section id="entryView" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <!-- 1. Student Entry Screen (Only Name, Roll Number, Email ID, and Start Quiz button) -->
+        <section id="entryView" class="bg-white rounded-2xl shadow-xs border border-emerald-900/15 p-6 sm:p-8 max-w-xl mx-auto">
             <div class="mb-6">
-                <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#0d9488] bg-teal-50 border border-teal-200 px-3 py-1 rounded-full mb-2">
-                    Assessment Portal
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#064e3b] bg-[#fffbeb] border border-emerald-700/25 px-3 py-1 rounded-full mb-2">
+                    Assessment Entry
                 </span>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
-                    Student Details
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827]">
+                    Student Registration
                 </h2>
-                <p class="text-sm text-slate-500 mt-1">
-                    Enter your details to begin the assessment. Only one attempt is permitted.
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                    HTML Tables, Cellpadding, Cellspacing &amp; Box Coloring (5 Minutes)
                 </p>
             </div>
 
-            <form id="entryForm" onsubmit="beginQuiz(event)" class="space-y-4">
+            <form id="entryForm" onsubmit="handleStartQuiz(event)" class="space-y-4">
                 <div>
-                    <label for="studentNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                        Full Name *
+                    <label for="studentName" class="block text-xs font-bold uppercase tracking-wider text-[#111827] mb-1.5">
+                        Name
                     </label>
                     <input
-                        id="studentNameInput"
+                        id="studentName"
                         type="text"
                         required
                         autocomplete="off"
                         placeholder="Enter your full name"
-                        class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#312e81] focus:bg-white transition"
+                        class="w-full rounded-xl border border-slate-300 bg-[#fffbeb] px-4 py-3 text-sm font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#047857] focus:border-[#047857] focus:bg-white transition"
                     >
                 </div>
 
                 <div>
-                    <label for="studentRollInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                        Roll Number *
+                    <label for="studentRoll" class="block text-xs font-bold uppercase tracking-wider text-[#111827] mb-1.5">
+                        Roll Number
                     </label>
                     <input
-                        id="studentRollInput"
+                        id="studentRoll"
                         type="text"
                         required
                         autocomplete="off"
                         placeholder="e.g. BCA401"
-                        class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#312e81] focus:bg-white transition"
+                        class="w-full rounded-xl border border-slate-300 bg-[#fffbeb] px-4 py-3 text-sm font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#047857] focus:border-[#047857] focus:bg-white transition"
                     >
                 </div>
 
                 <div>
-                    <label for="studentEmailInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                        Email ID *
+                    <label for="studentEmail" class="block text-xs font-bold uppercase tracking-wider text-[#111827] mb-1.5">
+                        Email ID
                     </label>
                     <input
-                        id="studentEmailInput"
+                        id="studentEmail"
                         type="email"
                         required
                         autocomplete="off"
-                        placeholder="e.g. student@example.com"
-                        class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#312e81] focus:bg-white transition"
+                        placeholder="e.g. student@college.edu"
+                        class="w-full rounded-xl border border-slate-300 bg-[#fffbeb] px-4 py-3 text-sm font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#047857] focus:border-[#047857] focus:bg-white transition"
                     >
                 </div>
 
-                <div id="entryErrorAlert" class="hidden text-xs sm:text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3"></div>
+                <div id="entryErrorBox" class="hidden text-xs sm:text-sm font-semibold text-red-800 bg-red-50 border border-red-200 rounded-xl px-4 py-3"></div>
 
                 <button
                     type="submit"
-                    class="w-full mt-2 bg-[#312e81] hover:bg-[#1e1b4b] active:scale-[0.99] text-white font-bold py-3.5 px-6 rounded-xl text-sm sm:text-base shadow-sm transition cursor-pointer"
+                    class="w-full mt-2 bg-[#064e3b] hover:bg-[#047857] active:scale-[0.99] text-white font-bold py-3.5 px-6 rounded-xl text-sm sm:text-base shadow-xs transition cursor-pointer"
                 >
                     Start Quiz
                 </button>
             </form>
         </section>
 
-        <!-- 2. Active Quiz View -->
-        <section id="quizView" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-            <!-- Quiz Progress & 45-Second Per-Question Timer -->
-            <div class="bg-slate-50 border-b border-slate-200 px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+        <!-- 2. Active Quiz Screen (5-Minute Overall Countdown Timer) -->
+        <section id="quizView" class="hidden bg-white rounded-2xl shadow-xs border border-emerald-900/15 overflow-hidden">
+            <!-- Top Quiz Bar with Student Info & 05:00 Timer -->
+            <div class="bg-[#fffbeb] border-b border-emerald-900/15 px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <div id="studentIdentityTag" class="text-xs font-bold text-[#312e81]"></div>
-                    <div id="questionProgressText" class="text-sm font-extrabold text-slate-800 mt-0.5"></div>
+                    <div id="activeStudentMeta" class="text-xs font-bold text-[#047857]"></div>
+                    <div id="questionCounterLabel" class="text-sm font-extrabold text-[#111827] mt-0.5"></div>
                 </div>
 
-                <div class="flex items-center gap-3">
-                    <div id="questionTimerBadge" class="px-3.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs sm:text-sm font-extrabold text-[#312e81]">
-                        45s
-                    </div>
+                <div id="overallTimerDisplay" class="px-4 py-1.5 rounded-xl bg-[#064e3b] text-white text-sm font-extrabold tracking-wide shadow-xs">
+                    05:00
                 </div>
             </div>
 
-            <div class="w-full bg-slate-200 h-1.5">
-                <div id="progressBarFill" class="bg-[#0d9488] h-1.5 transition-all duration-300" style="width: 0%;"></div>
+            <div class="w-full bg-emerald-950/10 h-1.5">
+                <div id="quizProgressBar" class="bg-[#047857] h-1.5 transition-all duration-300" style="width: 10%;"></div>
             </div>
 
-            <!-- Protected Question Container (Wiped immediately on back/blur/visibility/capture) -->
-            <div id="protectedQuestionMount" class="p-5 sm:p-7"></div>
+            <!-- Active Question Mount (Wiped immediately on tab switch / blur / PrintScreen) -->
+            <div id="activeQuestionMount" class="p-5 sm:p-7"></div>
 
-            <!-- Navigation Footer -->
-            <div class="bg-slate-50 border-t border-slate-200 px-5 sm:px-7 py-4 flex items-center justify-between gap-3">
+            <!-- Navigation & Submit Footer -->
+            <div class="bg-[#fffbeb] border-t border-emerald-900/15 px-5 sm:px-7 py-4 flex items-center justify-between gap-3">
                 <button
-                    id="prevQuestionBtn"
+                    id="prevBtn"
                     type="button"
-                    onclick="goToPreviousQuestion()"
-                    class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                    onclick="navigateQuestion(-1)"
+                    class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-emerald-50/60 text-[#111827] font-bold text-xs sm:text-sm disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
                 >
                     Previous
                 </button>
 
                 <div class="flex items-center gap-2.5">
                     <button
-                        id="nextQuestionBtn"
+                        id="nextBtn"
                         type="button"
-                        onclick="goToNextQuestion()"
-                        class="px-5 py-2.5 rounded-xl bg-[#312e81] hover:bg-[#1e1b4b] text-white font-bold text-xs sm:text-sm transition cursor-pointer"
+                        onclick="navigateQuestion(1)"
+                        class="px-5 py-2.5 rounded-xl bg-[#047857] hover:bg-[#064e3b] text-white font-bold text-xs sm:text-sm transition cursor-pointer"
                     >
                         Next
                     </button>
@@ -186,8 +183,8 @@
                     <button
                         id="submitQuizBtn"
                         type="button"
-                        onclick="finalizeQuiz('Submitted')"
-                        class="hidden px-5 py-2.5 rounded-xl bg-[#0d9488] hover:bg-teal-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer"
+                        onclick="submitQuiz('Submitted')"
+                        class="px-5 py-2.5 rounded-xl bg-[#064e3b] hover:bg-[#047857] text-white font-bold text-xs sm:text-sm transition cursor-pointer"
                     >
                         Submit Quiz
                     </button>
@@ -195,91 +192,108 @@
             </div>
         </section>
 
-        <!-- 3. Completion / Summary View -->
-        <section id="resultView" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 text-center">
-            <div class="w-14 h-14 rounded-2xl bg-teal-50 border border-teal-200 text-[#0d9488] flex items-center justify-center mx-auto mb-4 text-2xl font-extrabold">
-                ✓
-            </div>
-            <h2 class="text-2xl font-extrabold text-slate-900">Assessment Submitted</h2>
-            <p class="text-sm text-slate-500 mt-1">
-                Your attempt has been recorded and locked. Repeat attempts are not allowed.
-            </p>
+        <!-- 3. Post-Submission Summary & Complete Answer Key with Why / Hint -->
+        <section id="resultView" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-xs border border-emerald-900/15 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-emerald-900/10">
+                    <div>
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#064e3b] bg-[#fffbeb] border border-emerald-700/25 px-3 py-1 rounded-full mb-2">
+                            Attempt Locked
+                        </span>
+                        <h2 id="submissionHeading" class="text-2xl font-extrabold text-[#111827]">
+                            Quiz Submitted
+                        </h2>
+                        <p id="submissionSubtext" class="text-sm text-slate-600 mt-0.5">
+                            Your email ID, roll number, and device are now locked against repeat attempts.
+                        </p>
+                    </div>
 
-            <div class="mt-6 bg-slate-50 border border-slate-200 rounded-2xl p-5 text-left max-w-md mx-auto space-y-2.5 text-sm">
-                <div class="flex justify-between gap-3">
-                    <span class="text-slate-500 font-medium">Name</span>
-                    <span id="resName" class="font-bold text-slate-900 text-right">-</span>
+                    <div class="bg-[#fffbeb] border border-emerald-800/20 rounded-2xl px-5 py-3 text-left sm:text-right shrink-0">
+                        <div class="text-xs font-bold uppercase tracking-wider text-[#047857]">Your Score</div>
+                        <div id="finalScoreText" class="text-2xl font-extrabold text-[#064e3b] mt-0.5">0 / 10</div>
+                    </div>
                 </div>
-                <div class="flex justify-between gap-3">
-                    <span class="text-slate-500 font-medium">Roll Number</span>
-                    <span id="resRoll" class="font-bold text-slate-900 text-right">-</span>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5 text-sm">
+                    <div class="bg-[#fffbeb] border border-emerald-900/10 rounded-xl p-3.5">
+                        <div class="text-xs font-semibold text-slate-600">Student Name</div>
+                        <div id="summaryName" class="font-bold text-[#111827] mt-0.5">-</div>
+                    </div>
+                    <div class="bg-[#fffbeb] border border-emerald-900/10 rounded-xl p-3.5">
+                        <div class="text-xs font-semibold text-slate-600">Roll Number</div>
+                        <div id="summaryRoll" class="font-bold text-[#111827] mt-0.5">-</div>
+                    </div>
+                    <div class="bg-[#fffbeb] border border-emerald-900/10 rounded-xl p-3.5">
+                        <div class="text-xs font-semibold text-slate-600">Email ID</div>
+                        <div id="summaryEmail" class="font-bold text-[#111827] mt-0.5 break-all">-</div>
+                    </div>
                 </div>
-                <div class="flex justify-between gap-3">
-                    <span class="text-slate-500 font-medium">Email ID</span>
-                    <span id="resEmail" class="font-bold text-slate-900 text-right break-all">-</span>
-                </div>
-                <div class="flex justify-between gap-3">
-                    <span class="text-slate-500 font-medium">Score</span>
-                    <span id="resScore" class="font-extrabold text-[#312e81] text-right">-</span>
-                </div>
-                <div class="flex justify-between gap-3">
-                    <span class="text-slate-500 font-medium">Sync Status</span>
-                    <span id="resSyncStatus" class="font-semibold text-slate-700 text-right">Saved locally</span>
+
+                <div id="syncFeedbackBanner" class="mt-4 text-xs font-semibold text-[#111827] bg-[#fffbeb] border border-emerald-900/10 rounded-xl px-4 py-2.5">
+                    Syncing record...
                 </div>
             </div>
 
-            <button
-                type="button"
-                onclick="returnToEntryForm()"
-                class="mt-6 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition cursor-pointer"
-            >
-                Back to Start Screen
-            </button>
+            <!-- Complete Answer Key with Why / Hint -->
+            <div class="bg-white rounded-2xl shadow-xs border border-emerald-900/15 p-6 sm:p-8" data-allow-select="true">
+                <h3 class="text-lg sm:text-xl font-extrabold text-[#111827] mb-1">
+                    Answer Key &amp; Why / Hint
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 mb-5">
+                    Review each question, your selected choice, the correct answer, and why it is correct.
+                </p>
+
+                <div id="answerKeyContainer" class="space-y-4"></div>
+            </div>
         </section>
 
     </main>
 
-    <!-- Full Black Privacy Curtain (Triggered on Back, Tab/App Switch, Blur, or PrintScreen) -->
-    <div id="privacyCurtain" class="hidden fixed inset-0 z-50 bg-black text-white flex-col items-center justify-center p-6 text-center">
-        <div class="max-w-md w-full space-y-4">
-            <div class="w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center mx-auto text-lg font-extrabold">
-                !
-            </div>
-            <h2 id="privacyTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight">
-                Session Locked
+    <!-- Silent Privacy Screen for Tab Switch / Window Blur / PrintScreen -->
+    <div id="privacyScreen" class="hidden fixed inset-0 z-50 bg-[#064e3b] text-white flex-col items-center justify-center p-6 text-center">
+        <div class="max-w-md w-full bg-[#043b2c] border border-emerald-400/25 rounded-2xl p-6 space-y-4 shadow-xl">
+            <h2 id="privacyScreenTitle" class="text-lg sm:text-xl font-extrabold text-white">
+                Question View Cleared
             </h2>
-            <p id="privacyReason" class="text-sm text-slate-300 leading-relaxed">
-                Question content has been cleared and your attempt is locked.
+            <p id="privacyScreenMessage" class="text-xs sm:text-sm text-emerald-100 leading-relaxed">
+                Active question content was cleared because you left the quiz screen or triggered screen capture.
             </p>
-            <div class="pt-2">
+            <div class="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
                 <button
                     type="button"
-                    onclick="returnToEntryForm()"
-                    class="px-5 py-2.5 rounded-xl bg-white text-black font-bold text-xs sm:text-sm hover:bg-slate-200 transition cursor-pointer"
+                    onclick="resumeActiveQuestionView()"
+                    class="px-4 py-2.5 rounded-xl bg-[#047857] hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm border border-emerald-300/30 transition cursor-pointer"
                 >
-                    Return to Start Screen
+                    Resume Quiz
+                </button>
+                <button
+                    type="button"
+                    onclick="submitQuiz('Auto-Submitted on Exit')"
+                    class="px-4 py-2.5 rounded-xl bg-[#fffbeb] text-[#064e3b] hover:bg-white font-bold text-xs sm:text-sm transition cursor-pointer"
+                >
+                    Submit Now
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Admin Passcode Modal -->
-    <div id="adminLoginModal" class="hidden fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-sm w-full p-6">
+    <!-- Admin Passcode Modal (Passcode: bca2026) -->
+    <div id="adminLoginModal" class="hidden fixed inset-0 z-40 bg-emerald-950/60 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl border border-emerald-900/15 max-w-sm w-full p-6">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-extrabold text-slate-900">Admin Access</h3>
+                <h3 class="text-lg font-extrabold text-[#111827]">Admin Login</h3>
                 <button
                     type="button"
                     onclick="closeAdminLoginModal()"
-                    class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none px-2 py-1 cursor-pointer"
+                    class="text-slate-500 hover:text-[#111827] font-bold text-base px-2 py-1 cursor-pointer"
                 >
                     ✕
                 </button>
             </div>
 
-            <form onsubmit="verifyAdminPasscode(event)" class="space-y-4">
+            <form onsubmit="verifyAdminLogin(event)" class="space-y-4">
                 <div>
-                    <label for="adminPasscodeInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                    <label for="adminPasscodeInput" class="block text-xs font-bold uppercase tracking-wider text-[#111827] mb-1.5">
                         Passcode
                     </label>
                     <input
@@ -288,72 +302,62 @@
                         required
                         autocomplete="off"
                         placeholder="Enter admin passcode"
-                        class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#312e81] focus:bg-white"
+                        class="w-full rounded-xl border border-slate-300 bg-[#fffbeb] px-4 py-2.5 text-sm font-medium text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#047857] focus:bg-white"
                     >
                 </div>
 
-                <div id="adminLoginError" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
+                <div id="adminPasscodeError" class="hidden text-xs font-semibold text-red-800 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
                     Incorrect passcode.
                 </div>
 
                 <button
                     type="submit"
-                    class="w-full bg-[#312e81] hover:bg-[#1e1b4b] text-white font-bold py-2.5 rounded-xl text-sm transition cursor-pointer"
+                    class="w-full bg-[#064e3b] hover:bg-[#047857] text-white font-bold py-2.5 rounded-xl text-sm transition cursor-pointer"
                 >
-                    Unlock Dashboard
+                    Open Admin Panel
                 </button>
             </form>
         </div>
     </div>
 
     <!-- Admin Dashboard Modal -->
-    <div id="adminDashboardModal" class="hidden fixed inset-0 z-40 bg-slate-950/65 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
-        <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-4">
-            <!-- Dashboard Header -->
-            <div class="bg-[#1e1b4b] text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+    <div id="adminDashboardModal" class="hidden fixed inset-0 z-40 bg-emerald-950/65 overflow-y-auto p-3 sm:p-6">
+        <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-2xl border border-emerald-900/15 overflow-hidden my-4">
+            <div class="bg-[#064e3b] text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h3 class="text-lg sm:text-xl font-extrabold">Admin Dashboard</h3>
-                    <p class="text-xs text-indigo-200">BCA Fourth Semester in IT and Web — Student Submissions &amp; Sync</p>
+                    <h3 class="text-lg sm:text-xl font-extrabold">Admin Panel</h3>
+                    <p class="text-xs text-emerald-100">
+                        BCA Fourth Semester in IT and Web — Submissions, Lockout Reset &amp; Sheet Sync
+                    </p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
                     <button
                         type="button"
-                        onclick="syncFromCloudEndpoint()"
+                        onclick="syncSubmissionsFromSheet()"
                         class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer"
                     >
-                        Refresh Cloud
+                        Refresh / Sync
                     </button>
                     <button
                         type="button"
-                        onclick="exportRecordsCsv()"
-                        class="bg-[#0d9488] hover:bg-teal-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer"
+                        onclick="downloadSubmissionsCsv()"
+                        class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer"
                     >
                         Export CSV
                     </button>
                     <button
+                        id="clearLocalRecordsBtn"
                         type="button"
-                        onclick="exportRecordsJson()"
-                        class="bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer"
+                        onclick="clearAllLocalRecords()"
+                        class="bg-[#043b2c] hover:bg-emerald-950 text-white text-xs font-bold px-3 py-2 rounded-xl border border-emerald-400/20 transition cursor-pointer"
                     >
-                        Export JSON
-                    </button>
-                    <label class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">
-                        Import JSON
-                        <input type="file" accept=".json,application/json" onchange="importRecordsJson(event)" class="hidden">
-                    </label>
-                    <button
-                        id="clearAllRecordsBtn"
-                        type="button"
-                        onclick="handleClearAllRecords()"
-                        class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer"
-                    >
-                        Clear Records
+                        Clear Local Records
                     </button>
                     <button
                         type="button"
                         onclick="closeAdminDashboard()"
-                        class="bg-white text-slate-900 hover:bg-slate-200 text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer"
+                        class="bg-white text-[#064e3b] hover:bg-[#fffbeb] text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer"
                     >
                         Close
                     </button>
@@ -361,87 +365,47 @@
             </div>
 
             <div class="p-5 sm:p-7 space-y-6">
-                <!-- Summary Counts -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-                        <div class="text-xs font-bold uppercase text-slate-500">Total Records</div>
-                        <div id="statTotalCount" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
-                    </div>
-                    <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4">
-                        <div class="text-xs font-bold uppercase text-teal-700">Completed</div>
-                        <div id="statCompletedCount" class="text-2xl font-extrabold text-teal-900 mt-1">0</div>
-                    </div>
-                    <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4">
-                        <div class="text-xs font-bold uppercase text-indigo-700">In Progress</div>
-                        <div id="statActiveCount" class="text-2xl font-extrabold text-indigo-900 mt-1">0</div>
-                    </div>
-                    <div class="bg-red-50 border border-red-200 rounded-2xl p-4">
-                        <div class="text-xs font-bold uppercase text-red-700">Locked / Exited</div>
-                        <div id="statLockedCount" class="text-2xl font-extrabold text-red-900 mt-1">0</div>
-                    </div>
-                </div>
-
-                <!-- Optional Cross-Device Cloud Sync (Google Apps Script Web App URL) -->
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5">
+                <!-- Google Apps Script Web App URL Bar -->
+                <div class="bg-[#fffbeb] border border-emerald-900/15 rounded-2xl p-4 space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <label for="webhookUrlInput" class="text-xs font-extrabold uppercase tracking-wider text-[#312e81]">
-                            Cross-Device Cloud Sync URL (Optional Google Apps Script Web App URL)
+                        <label for="appsScriptUrlInput" class="text-xs font-extrabold uppercase tracking-wider text-[#064e3b]">
+                            Google Apps Script Web App URL
                         </label>
-                        <span id="webhookStatusBadge" class="text-xs font-semibold text-slate-500">Local browser storage active</span>
+                        <span id="sheetSyncStatusLabel" class="text-xs font-semibold text-slate-600">
+                            Ready
+                        </span>
                     </div>
                     <div class="flex flex-col sm:flex-row gap-2">
                         <input
-                            id="webhookUrlInput"
+                            id="appsScriptUrlInput"
                             type="url"
                             placeholder="https://script.google.com/macros/s/.../exec"
-                            class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#312e81]"
+                            class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#047857]"
                         >
                         <button
                             type="button"
-                            onclick="saveWebhookUrl()"
-                            class="bg-[#312e81] hover:bg-[#1e1b4b] text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition cursor-pointer"
+                            onclick="saveAppsScriptUrl()"
+                            class="bg-[#064e3b] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition cursor-pointer"
                         >
                             Save URL
                         </button>
                     </div>
-                    <p class="text-xs text-slate-500">
-                        When a Google Apps Script Web App URL is saved, student submissions automatically post (POST) and can be fetched (GET) across devices so you can view submissions on your phone.
-                    </p>
                 </div>
 
-                <!-- Search & Filter Bar -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <input
-                        id="adminSearchInput"
-                        type="text"
-                        oninput="renderAdminTable()"
-                        placeholder="Search by Name, Roll No, or Email ID..."
-                        class="w-full sm:w-80 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#312e81] focus:bg-white"
-                    >
-
-                    <div class="flex flex-wrap gap-1.5">
-                        <button type="button" onclick="setAdminFilter('all')" id="filterBtnAll" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#312e81] text-white cursor-pointer">All</button>
-                        <button type="button" onclick="setAdminFilter('Completed')" id="filterBtnCompleted" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Completed</button>
-                        <button type="button" onclick="setAdminFilter('In Progress')" id="filterBtnProgress" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">In Progress</button>
-                        <button type="button" onclick="setAdminFilter('Locked')" id="filterBtnLocked" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Locked / Exited</button>
-                    </div>
-                </div>
-
-                <!-- Unified Submissions Table -->
-                <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                <!-- Submissions Table (Timestamp, Name, Roll No, Email, Score + Reset/Unlock) -->
+                <div class="overflow-x-auto border border-emerald-900/15 rounded-2xl">
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                        <thead class="bg-slate-100 text-slate-700 font-extrabold border-b border-slate-200">
+                        <thead class="bg-[#fffbeb] text-[#064e3b] font-extrabold border-b border-emerald-900/15">
                             <tr>
+                                <th class="py-3 px-4">Timestamp</th>
                                 <th class="py-3 px-4">Name</th>
                                 <th class="py-3 px-4">Roll No</th>
-                                <th class="py-3 px-4">Email ID</th>
+                                <th class="py-3 px-4">Email</th>
                                 <th class="py-3 px-4">Score</th>
-                                <th class="py-3 px-4">Status</th>
-                                <th class="py-3 px-4">Timestamp</th>
-                                <th class="py-3 px-4 text-right">Reset</th>
+                                <th class="py-3 px-4 text-right">Unlock / Reset</th>
                             </tr>
                         </thead>
-                        <tbody id="adminSubmissionsBody" class="divide-y divide-slate-100 bg-white"></tbody>
+                        <tbody id="adminSubmissionsTableBody" class="divide-y divide-emerald-900/10 bg-white"></tbody>
                     </table>
                 </div>
             </div>
@@ -450,12 +414,12 @@
 
     <script>
         /* =====================================================================
-           1. QUESTION BANK (SIMPLE NAMED COLORS ONLY — NO HEX CODES)
+           1. QUIZ QUESTIONS (SIMPLE NAMED COLORS ONLY — NO HEX CODES)
            ===================================================================== */
-        const QUIZ_QUESTIONS = [
+        const QUIZ_ITEMS = [
             {
                 id: 1,
-                question: "Which tags are used together to create a row and column headings in an HTML table?",
+                question: "Which tags create a table row and table header cells in HTML?",
                 code: "<table border=\"1\">\n  <tr>\n    <th>Roll No</th>\n    <th>Name</th>\n  </tr>\n</table>",
                 options: [
                     "<tr> and <th>",
@@ -463,7 +427,8 @@
                     "<row> and <col>",
                     "<th> and <title>"
                 ],
-                correctIndex: 0
+                correctIndex: 0,
+                reason: "Why / Hint: <tr> creates a horizontal table row (table row), and <th> creates header cells that appear bold and centered by default."
             },
             {
                 id: 2,
@@ -471,27 +436,29 @@
                 code: "<table border=\"1\" cellpadding=\"10\" cellspacing=\"5\">",
                 options: [
                     "Adds inner space between cell content and the cell border",
-                    "Adds outer space between two separate boxes",
-                    "Changes text color to yellow",
-                    "Centers the entire table on the page"
+                    "Adds outer gap between two separate boxes",
+                    "Makes the table background yellow",
+                    "Centers the table on the screen"
                 ],
-                correctIndex: 0
+                correctIndex: 0,
+                reason: "Why / Hint: Padding is always inside each box—it keeps text like names or numbers from touching the inner border of its own cell."
             },
             {
                 id: 3,
-                question: "What does cellspacing=\"5\" create in an HTML table?",
+                question: "What does cellspacing=\"5\" control in an HTML table?",
                 code: "<table border=\"1\" cellpadding=\"10\" cellspacing=\"5\">",
                 options: [
                     "Gap between neighboring cell borders (boxes)",
-                    "Space between words inside a single heading",
-                    "Bold font on every number",
-                    "A red border around the page"
+                    "Space between two words inside one heading",
+                    "Font weight of table data",
+                    "Page background color"
                 ],
-                correctIndex: 0
+                correctIndex: 0,
+                reason: "Why / Hint: Spacing is the gap outside each box—it separates adjacent cell borders so each box stands apart with a visible gap."
             },
             {
                 id: 4,
-                question: "Which attribute makes box outlines visible around table cells?",
+                question: "Which attribute draws visible box borders around table cells?",
                 code: "<table ___=\"1\" cellpadding=\"8\" cellspacing=\"4\">",
                 options: [
                     "border",
@@ -499,11 +466,12 @@
                     "align",
                     "space"
                 ],
-                correctIndex: 0
+                correctIndex: 0,
+                reason: "Why / Hint: The border attribute (such as border=\"1\") turns on visible border lines around the table and its cells so they look like boxes."
             },
             {
                 id: 5,
-                question: "How do you place a table in the center of the page using a basic HTML attribute?",
+                question: "Which HTML table attribute places the entire table in the center of the page?",
                 code: "<table border=\"1\" ___=\"center\">",
                 options: [
                     "align",
@@ -511,11 +479,12 @@
                     "cellpadding",
                     "cellspacing"
                 ],
-                correctIndex: 0
+                correctIndex: 0,
+                reason: "Why / Hint: Setting align=\"center\" on <table> horizontally centers the table block within the page."
             },
             {
                 id: 6,
-                question: "Which simple HTML attribute colors a single box yellow?",
+                question: "Which simple HTML attribute colors a single table cell yellow?",
                 code: "<td ___=\"yellow\">Riya</td>",
                 options: [
                     "bgcolor",
@@ -523,82 +492,88 @@
                     "align",
                     "size"
                 ],
-                correctIndex: 0
+                correctIndex: 0,
+                reason: "Why / Hint: The bgcolor attribute sets the background color of a <td> cell, <tr> row, or <table> using a color name like yellow."
             },
             {
                 id: 7,
-                question: "What happens when you put bgcolor=\"red\" on a <tr> row?",
+                question: "What happens when you add bgcolor=\"red\" to a <tr> row?",
                 code: "<tr bgcolor=\"red\">\n  <td>101</td>\n  <td>Riya</td>\n</tr>",
                 options: [
-                    "All boxes in that row get a red background",
-                    "Only the first letter turns red",
-                    "The table disappears from the page",
+                    "All cells in that row get a red background",
+                    "Only the first character turns red",
+                    "The table borders disappear",
                     "Cell spacing becomes zero"
                 ],
-                correctIndex: 0
+                correctIndex: 0,
+                reason: "Why / Hint: Putting bgcolor=\"red\" on <tr> applies the red background across every cell inside that row."
             },
             {
                 id: 8,
-                question: "If a box has bgcolor=\"black\" or bgcolor=\"brown\", how can you make the text white?",
-                code: "<tr bgcolor=\"black\">\n  <th><font color=\"___\">Name</font></th>\n</tr>",
+                question: "If a box has bgcolor=\"black\" or bgcolor=\"brown\", which text color makes the text easy to read?",
+                code: "<tr bgcolor=\"black\">\n  <th><font color=\"___\">Marks</font></th>\n</tr>",
                 options: [
                     "white",
-                    "green",
-                    "blue",
-                    "yellow"
+                    "black",
+                    "brown",
+                    "green"
                 ],
-                correctIndex: 0
+                correctIndex: 0,
+                reason: "Why / Hint: Light text such as white gives strong contrast against a dark background like black or brown."
             },
             {
                 id: 9,
-                question: "Which inline style property colors a box green?",
+                question: "Which inline CSS property colors a table box green?",
                 code: "<td style=\"___: green; color: white;\">92</td>",
                 options: [
                     "background-color",
                     "cellspacing",
                     "align",
-                    "border-collapse"
+                    "border-spacing"
                 ],
-                correctIndex: 0
+                correctIndex: 0,
+                reason: "Why / Hint: In inline style, background-color sets the fill color of the box (here green), while color sets the text color (here white)."
             },
             {
                 id: 10,
-                question: "If you increase cellpadding from \"5\" to \"20\", what happens to each box?",
+                question: "If you increase cellpadding from \"5\" to \"20\", what change occurs in each box?",
                 code: "cellpadding=\"5\"  ->  cellpadding=\"20\"",
                 options: [
-                    "Each box becomes larger with more space around its text",
-                    "The boxes merge into one single box",
-                    "The text turns blue automatically",
-                    "The table moves to the bottom of the page"
+                    "Each box becomes larger with more inner space around its text",
+                    "The boxes merge into one single cell",
+                    "The text automatically turns blue",
+                    "The border disappears completely"
                 ],
-                correctIndex: 0
+                correctIndex: 0,
+                reason: "Why / Hint: Increasing cellpadding from 5 to 20 adds more space inside every cell around the text, making each box larger."
             }
         ];
 
         /* =====================================================================
-           2. CONSTANTS, STORAGE & STATE
+           2. CONFIGURATION, STORAGE & LOCKOUT HELPERS
            ===================================================================== */
         const ADMIN_PASSCODE = "bca2026";
-        const QUESTION_SECONDS = 45;
+        const TOTAL_QUIZ_SECONDS = 300; // 5 minutes
+        const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzhAimELa3GIvjkHr2UAYTL70v_H3EU9JUybPoL-v4eF8eMfGa5O61Vrfi0NI_8ISE2/exec";
 
         const STORAGE_KEYS = {
-            RECORDS: "bca4_it_web_submissions_v1",
-            WEBHOOK_URL: "bca4_it_web_webhook_url_v1",
-            DEVICE_LOCK: "bca4_it_web_device_lock_v1"
+            SUBMISSIONS: "bca4_it_web_submissions_v2",
+            LOCKS: "bca4_it_web_locks_v2",
+            DEVICE_LOCK: "bca4_it_web_device_lock_v2",
+            SCRIPT_URL: "bca4_it_web_script_url_v2"
         };
 
-        let isQuizActive = false;
-        let currentQuestionIndex = 0;
-        let selectedAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
-        let activeStudent = { name: "", rollNo: "", email: "" };
-        let timerInterval = null;
-        let remainingSeconds = QUESTION_SECONDS;
-        let activeAdminFilter = "all";
-        let clearConfirmPending = false;
+        let quizActive = false;
+        let currentIndex = 0;
+        let userChoices = new Array(QUIZ_ITEMS.length).fill(null);
+        let currentStudent = { name: "", rollNo: "", email: "" };
+        let overallTimerId = null;
+        let secondsRemaining = TOTAL_QUIZ_SECONDS;
+        let clearLocalConfirmArmed = false;
 
-        function readRecords() {
+        function loadSubmissions() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEYS.RECORDS);
+                const raw = localStorage.getItem(STORAGE_KEYS.SUBMISSIONS);
                 const parsed = raw ? JSON.parse(raw) : [];
                 return Array.isArray(parsed) ? parsed : [];
             } catch (err) {
@@ -606,57 +581,68 @@
             }
         }
 
-        function writeRecords(list) {
+        function saveSubmissions(list) {
             try {
-                localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(list));
-            } catch (err) {
-                // Storage full or restricted
-            }
-        }
-
-        function readWebhookUrl() {
-            try {
-                return (localStorage.getItem(STORAGE_KEYS.WEBHOOK_URL) || "").trim();
-            } catch (err) {
-                return "";
-            }
-        }
-
-        function writeWebhookUrl(url) {
-            try {
-                localStorage.setItem(STORAGE_KEYS.WEBHOOK_URL, (url || "").trim());
+                localStorage.setItem(STORAGE_KEYS.SUBMISSIONS, JSON.stringify(list));
             } catch (err) {}
         }
 
-        function isLockedAttemptStatus(status) {
-            return status === "Completed" || status === "Locked / Exited";
+        function loadLocks() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.LOCKS);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (err) {
+                return [];
+            }
         }
 
-        function findLockedRecord(rollNo, email) {
-            const normRoll = (rollNo || "").trim().toLowerCase();
-            const normEmail = (email || "").trim().toLowerCase();
-            const records = readRecords();
+        function saveLocks(list) {
+            try {
+                localStorage.setItem(STORAGE_KEYS.LOCKS, JSON.stringify(list));
+            } catch (err) {}
+        }
 
-            if (normRoll || normEmail) {
-                const match = records.find(rec => {
-                    if (!isLockedAttemptStatus(rec.status)) return false;
-                    const rollHit = normRoll && (rec.rollNo || "").trim().toLowerCase() === normRoll;
-                    const emailHit = normEmail && (rec.email || "").trim().toLowerCase() === normEmail;
-                    return rollHit || emailHit;
-                });
-                if (match) return match;
+        function getAppsScriptUrl() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS.SCRIPT_URL);
+                if (saved !== null) {
+                    return saved.trim();
+                }
+                return DEFAULT_APPS_SCRIPT_URL;
+            } catch (err) {
+                return DEFAULT_APPS_SCRIPT_URL;
+            }
+        }
+
+        function setAppsScriptUrl(url) {
+            try {
+                localStorage.setItem(STORAGE_KEYS.SCRIPT_URL, (url || "").trim());
+            } catch (err) {}
+        }
+
+        function checkDuplicateLock(email, rollNo) {
+            const normEmail = (email || "").trim().toLowerCase();
+            const normRoll = (rollNo || "").trim().toLowerCase();
+
+            const locks = loadLocks();
+            const matchedLock = locks.find(item =>
+                (normEmail && (item.email || "").trim().toLowerCase() === normEmail) ||
+                (normRoll && (item.rollNo || "").trim().toLowerCase() === normRoll)
+            );
+            if (matchedLock) {
+                return matchedLock;
             }
 
             try {
-                const lockObj = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEVICE_LOCK) || "null");
-                if (lockObj && lockObj.locked) {
-                    const stillPresent = records.some(rec =>
-                        isLockedAttemptStatus(rec.status) &&
-                        ((rec.rollNo || "").trim().toLowerCase() === (lockObj.rollNo || "").toLowerCase() ||
-                         (rec.email || "").trim().toLowerCase() === (lockObj.email || "").toLowerCase())
+                const devLock = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEVICE_LOCK) || "null");
+                if (devLock && devLock.locked) {
+                    const stillInLocks = locks.some(item =>
+                        (devLock.email && (item.email || "").trim().toLowerCase() === devLock.email.toLowerCase()) ||
+                        (devLock.rollNo && (item.rollNo || "").trim().toLowerCase() === devLock.rollNo.toLowerCase())
                     );
-                    if (stillPresent) {
-                        return lockObj;
+                    if (stillInLocks) {
+                        return devLock;
                     }
                     localStorage.removeItem(STORAGE_KEYS.DEVICE_LOCK);
                 }
@@ -665,431 +651,478 @@
             return null;
         }
 
-        function setDeviceLock(studentObj, status) {
+        function registerLock(studentObj) {
+            const normEmail = (studentObj.email || "").trim().toLowerCase();
+            const normRoll = (studentObj.rollNo || "").trim().toLowerCase();
+            const locks = loadLocks();
+
+            const alreadyExists = locks.some(item =>
+                (normEmail && (item.email || "").trim().toLowerCase() === normEmail) ||
+                (normRoll && (item.rollNo || "").trim().toLowerCase() === normRoll)
+            );
+
+            if (!alreadyExists) {
+                locks.push({
+                    name: studentObj.name,
+                    rollNo: studentObj.rollNo,
+                    email: studentObj.email,
+                    lockedAt: new Date().toLocaleString()
+                });
+                saveLocks(locks);
+            }
+
             try {
                 localStorage.setItem(STORAGE_KEYS.DEVICE_LOCK, JSON.stringify({
                     locked: true,
                     name: studentObj.name,
                     rollNo: studentObj.rollNo,
-                    email: studentObj.email,
-                    status: status
+                    email: studentObj.email
                 }));
             } catch (err) {}
         }
 
-        function clearDeviceLockIfMatching(rollNo, email) {
+        function removeLockForStudent(email, rollNo) {
+            const normEmail = (email || "").trim().toLowerCase();
+            const normRoll = (rollNo || "").trim().toLowerCase();
+
+            const remainingLocks = loadLocks().filter(item => {
+                const emailHit = normEmail && (item.email || "").trim().toLowerCase() === normEmail;
+                const rollHit = normRoll && (item.rollNo || "").trim().toLowerCase() === normRoll;
+                return !(emailHit || rollHit);
+            });
+            saveLocks(remainingLocks);
+
             try {
-                const lockObj = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEVICE_LOCK) || "null");
-                if (!lockObj) return;
-                const rMatch = rollNo && (lockObj.rollNo || "").trim().toLowerCase() === rollNo.trim().toLowerCase();
-                const eMatch = email && (lockObj.email || "").trim().toLowerCase() === email.trim().toLowerCase();
-                if (rMatch || eMatch || (!rollNo && !email)) {
-                    localStorage.removeItem(STORAGE_KEYS.DEVICE_LOCK);
+                const devLock = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEVICE_LOCK) || "null");
+                if (devLock) {
+                    const emailHit = normEmail && (devLock.email || "").trim().toLowerCase() === normEmail;
+                    const rollHit = normRoll && (devLock.rollNo || "").trim().toLowerCase() === normRoll;
+                    if (emailHit || rollHit || (!normEmail && !normRoll)) {
+                        localStorage.removeItem(STORAGE_KEYS.DEVICE_LOCK);
+                    }
                 }
             } catch (err) {}
         }
 
-        async function syncRecordToCloud(record) {
-            const url = readWebhookUrl();
-            if (!url) return "Saved locally";
-
-            try {
-                await fetch(url, {
-                    method: "POST",
-                    mode: "no-cors",
-                    headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify({
-                        action: "upsert",
-                        course: "BCA Fourth Semester in IT and Web",
-                        record: record
-                    })
-                });
-                return "Synced to cloud & saved locally";
-            } catch (err) {
-                return "Saved locally (cloud sync pending)";
-            }
-        }
-
-        async function upsertSubmission(fields) {
-            if (!activeStudent.rollNo && !activeStudent.email) return "Saved locally";
-
-            const records = readRecords();
-            const rollKey = (activeStudent.rollNo || "").trim().toLowerCase();
-            const emailKey = (activeStudent.email || "").trim().toLowerCase();
-            const timestamp = new Date().toLocaleString();
-
-            const existingIndex = records.findIndex(item =>
-                (rollKey && (item.rollNo || "").trim().toLowerCase() === rollKey) ||
-                (emailKey && (item.email || "").trim().toLowerCase() === emailKey)
-            );
-
-            const mergedEntry = {
-                ...(existingIndex >= 0 ? records[existingIndex] : {}),
-                name: activeStudent.name,
-                rollNo: activeStudent.rollNo,
-                email: activeStudent.email,
-                score: fields.score !== undefined ? fields.score : (existingIndex >= 0 ? records[existingIndex].score : "-"),
-                total: QUIZ_QUESTIONS.length,
-                status: fields.status,
-                timestamp: timestamp
-            };
-
-            if (existingIndex >= 0) {
-                records[existingIndex] = mergedEntry;
-            } else {
-                records.push(mergedEntry);
-            }
-
-            writeRecords(records);
-            return await syncRecordToCloud(mergedEntry);
+        function formatClock(totalSecs) {
+            const safe = Math.max(0, totalSecs);
+            const mins = Math.floor(safe / 60);
+            const secs = safe % 60;
+            return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
         }
 
         /* =====================================================================
-           3. QUIZ FLOW & 45-SECOND PER-QUESTION TIMER
+           3. QUIZ START, 5-MINUTE TIMER & SUBMISSION FLOW
            ===================================================================== */
-        async function beginQuiz(event) {
+        const STANDARD_EMAIL_REGEX = /^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/;
+
+        function isValidEmailFormat(emailStr) {
+            const normalized = (emailStr || "").trim().toLowerCase();
+            if (!STANDARD_EMAIL_REGEX.test(normalized)) {
+                return false;
+            }
+            const parts = normalized.split("@");
+            if (parts.length !== 2) return false;
+            const [localPart, domainPart] = parts;
+            if (!localPart || localPart.startsWith(".") || localPart.endsWith(".") || localPart.includes("..")) {
+                return false;
+            }
+            if (!domainPart || domainPart.startsWith(".") || domainPart.endsWith(".") || domainPart.includes("..")) {
+                return false;
+            }
+            const domainLabels = domainPart.split(".");
+            if (domainLabels.length < 2) return false;
+            const tld = domainLabels[domainLabels.length - 1];
+            if (!/^[a-z]{2,}$/.test(tld)) return false;
+            return domainLabels.every(lbl => /^[a-z0-9\-]+$/.test(lbl) && !lbl.startsWith("-") && !lbl.endsWith("-"));
+        }
+
+        function handleStartQuiz(event) {
             event.preventDefault();
 
-            const nameVal = document.getElementById("studentNameInput").value.trim();
-            const rollVal = document.getElementById("studentRollInput").value.trim();
-            const emailVal = document.getElementById("studentEmailInput").value.trim();
-            const errorBox = document.getElementById("entryErrorAlert");
-
-            const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+            const nameVal = document.getElementById("studentName").value.trim();
+            const rollVal = document.getElementById("studentRoll").value.trim();
+            const emailInput = document.getElementById("studentEmail");
+            const emailVal = emailInput.value.trim().toLowerCase();
+            emailInput.value = emailVal;
+            const errBox = document.getElementById("entryErrorBox");
 
             if (!nameVal || !rollVal || !emailVal) {
-                errorBox.textContent = "Please fill in Name, Roll Number, and Email ID.";
-                errorBox.classList.remove("hidden");
+                errBox.textContent = "Please enter your Name, Roll Number, and Email ID.";
+                errBox.classList.remove("hidden");
                 return;
             }
 
-            if (!validEmail) {
-                errorBox.textContent = "Please enter a valid Email ID.";
-                errorBox.classList.remove("hidden");
+            if (!isValidEmailFormat(emailVal)) {
+                errBox.textContent = "Please enter a valid Email ID in standard format (e.g., name@domain.com) with a valid domain and extension.";
+                errBox.classList.remove("hidden");
+                emailInput.focus();
                 return;
             }
 
-            const existingLock = findLockedRecord(rollVal, emailVal);
+            const existingLock = checkDuplicateLock(emailVal, rollVal);
             if (existingLock) {
-                errorBox.textContent = `This attempt is already locked (${existingLock.status}) for ${existingLock.name || rollVal}. Repeat attempts are not allowed.`;
-                errorBox.classList.remove("hidden");
+                errBox.textContent = `This Email ID or Roll Number (${existingLock.email || existingLock.rollNo}) is already registered/locked. Repeat attempts are not allowed.`;
+                errBox.classList.remove("hidden");
                 return;
             }
 
-            errorBox.classList.add("hidden");
+            errBox.classList.add("hidden");
 
-            activeStudent = { name: nameVal, rollNo: rollVal, email: emailVal };
-            currentQuestionIndex = 0;
-            selectedAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
-            isQuizActive = true;
+            currentStudent = { name: nameVal, rollNo: rollVal, email: emailVal };
+            // Lock immediately upon registration so repeat registration is blocked
+            registerLock(currentStudent);
+
+            currentIndex = 0;
+            userChoices = new Array(QUIZ_ITEMS.length).fill(null);
+            secondsRemaining = TOTAL_QUIZ_SECONDS;
+            quizActive = true;
 
             try {
-                history.pushState({ quizGuard: true }, "", location.href);
+                history.pushState({ quizActiveSession: true }, "", location.href);
             } catch (err) {}
-
-            await upsertSubmission({
-                score: "-",
-                status: "In Progress"
-            });
 
             document.getElementById("entryView").classList.add("hidden");
             document.getElementById("resultView").classList.add("hidden");
             document.getElementById("quizView").classList.remove("hidden");
-            document.getElementById("studentIdentityTag").textContent = `${nameVal} (${rollVal}) • ${emailVal}`;
 
-            renderCurrentQuestion();
-            resetQuestionTimer();
+            document.getElementById("activeStudentMeta").textContent = `${nameVal} • ${rollVal} • ${emailVal}`;
+            renderQuestionView();
+            startOverallCountdown();
         }
 
-        function resetQuestionTimer() {
-            clearInterval(timerInterval);
-            remainingSeconds = QUESTION_SECONDS;
-            updateTimerBadge();
+        function startOverallCountdown() {
+            clearInterval(overallTimerId);
+            const timerEl = document.getElementById("overallTimerDisplay");
+            timerEl.textContent = formatClock(secondsRemaining);
 
-            timerInterval = setInterval(() => {
-                if (!isQuizActive) {
-                    clearInterval(timerInterval);
+            overallTimerId = setInterval(() => {
+                if (!quizActive) {
+                    clearInterval(overallTimerId);
                     return;
                 }
-                remainingSeconds -= 1;
-                updateTimerBadge();
+                secondsRemaining -= 1;
+                timerEl.textContent = formatClock(secondsRemaining);
 
-                if (remainingSeconds <= 0) {
-                    clearInterval(timerInterval);
-                    if (currentQuestionIndex < QUIZ_QUESTIONS.length - 1) {
-                        currentQuestionIndex += 1;
-                        renderCurrentQuestion();
-                        resetQuestionTimer();
-                    } else {
-                        finalizeQuiz("Completed");
-                    }
+                if (secondsRemaining <= 0) {
+                    clearInterval(overallTimerId);
+                    submitQuiz("Time Up — Auto-Submitted");
                 }
             }, 1000);
         }
 
-        function updateTimerBadge() {
-            const badge = document.getElementById("questionTimerBadge");
-            badge.textContent = `${remainingSeconds}s`;
-            if (remainingSeconds <= 10) {
-                badge.className = "px-3.5 py-1.5 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm font-extrabold text-red-700";
-            } else {
-                badge.className = "px-3.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs sm:text-sm font-extrabold text-[#312e81]";
-            }
-        }
+        function renderQuestionView() {
+            if (!quizActive) return;
 
-        function renderCurrentQuestion() {
-            if (!isQuizActive) return;
+            const item = QUIZ_ITEMS[currentIndex];
+            const total = QUIZ_ITEMS.length;
+            const pct = Math.round(((currentIndex + 1) / total) * 100);
 
-            const q = QUIZ_QUESTIONS[currentQuestionIndex];
-            const total = QUIZ_QUESTIONS.length;
-            const pct = Math.round(((currentQuestionIndex + 1) / total) * 100);
+            document.getElementById("questionCounterLabel").textContent = `Question ${currentIndex + 1} of ${total}`;
+            document.getElementById("quizProgressBar").style.width = `${pct}%`;
 
-            document.getElementById("questionProgressText").textContent = `Question ${currentQuestionIndex + 1} of ${total}`;
-            document.getElementById("progressBarFill").style.width = `${pct}%`;
-
-            const mount = document.getElementById("protectedQuestionMount");
+            const mount = document.getElementById("activeQuestionMount");
             mount.innerHTML = "";
 
-            const qTitle = document.createElement("h3");
-            qTitle.className = "text-base sm:text-lg font-extrabold text-slate-900 leading-snug";
-            qTitle.textContent = q.question;
-            mount.appendChild(qTitle);
+            const heading = document.createElement("h3");
+            heading.className = "text-base sm:text-lg font-extrabold text-[#111827] leading-snug";
+            heading.textContent = item.question;
+            mount.appendChild(heading);
 
-            if (q.code) {
+            if (item.code) {
                 const pre = document.createElement("pre");
-                pre.className = "mt-4 rounded-xl bg-slate-900 text-slate-100 p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed";
-                const codeEl = document.createElement("code");
-                codeEl.textContent = q.code;
-                pre.appendChild(codeEl);
+                pre.className = "mt-4 rounded-xl bg-[#064e3b] text-[#fffbeb] border border-emerald-900/20 p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed";
+                const codeNode = document.createElement("code");
+                codeNode.textContent = item.code;
+                pre.appendChild(codeNode);
                 mount.appendChild(pre);
             }
 
-            const optionsWrap = document.createElement("div");
-            optionsWrap.className = "mt-5 space-y-2.5";
+            const optionsList = document.createElement("div");
+            optionsList.className = "mt-5 space-y-2.5";
 
-            q.options.forEach((optText, idx) => {
-                const isChosen = selectedAnswers[currentQuestionIndex] === idx;
+            item.options.forEach((optText, idx) => {
+                const isSelected = userChoices[currentIndex] === idx;
                 const btn = document.createElement("button");
                 btn.type = "button";
-                btn.className = isChosen
-                    ? "w-full text-left px-4 py-3 rounded-xl border-2 border-[#312e81] bg-indigo-50 text-slate-900 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-3"
-                    : "w-full text-left px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 font-medium text-xs sm:text-sm transition cursor-pointer flex items-center gap-3";
+                btn.className = isSelected
+                    ? "w-full text-left px-4 py-3 rounded-xl border-2 border-[#047857] bg-[#fffbeb] text-[#111827] font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-3"
+                    : "w-full text-left px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-[#fffbeb]/70 text-[#111827] font-medium text-xs sm:text-sm transition cursor-pointer flex items-center gap-3";
 
-                const letterBadge = document.createElement("span");
-                letterBadge.className = isChosen
-                    ? "w-6 h-6 rounded-lg bg-[#312e81] text-white text-xs font-extrabold flex items-center justify-center shrink-0"
-                    : "w-6 h-6 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0";
-                letterBadge.textContent = String.fromCharCode(65 + idx);
+                const badge = document.createElement("span");
+                badge.className = isSelected
+                    ? "w-6 h-6 rounded-lg bg-[#047857] text-white text-xs font-extrabold flex items-center justify-center shrink-0"
+                    : "w-6 h-6 rounded-lg bg-emerald-50 text-[#064e3b] text-xs font-bold flex items-center justify-center shrink-0";
+                badge.textContent = String.fromCharCode(65 + idx);
 
-                const labelSpan = document.createElement("span");
-                labelSpan.textContent = optText;
+                const textSpan = document.createElement("span");
+                textSpan.textContent = optText;
 
-                btn.appendChild(letterBadge);
-                btn.appendChild(labelSpan);
+                btn.appendChild(badge);
+                btn.appendChild(textSpan);
                 btn.addEventListener("click", () => {
-                    selectedAnswers[currentQuestionIndex] = idx;
-                    renderCurrentQuestion();
+                    userChoices[currentIndex] = idx;
+                    renderQuestionView();
                 });
 
-                optionsWrap.appendChild(btn);
+                optionsList.appendChild(btn);
             });
 
-            mount.appendChild(optionsWrap);
-
-            const prevBtn = document.getElementById("prevQuestionBtn");
-            const nextBtn = document.getElementById("nextQuestionBtn");
-            const submitBtn = document.getElementById("submitQuizBtn");
-
-            prevBtn.disabled = currentQuestionIndex === 0;
-
-            if (currentQuestionIndex === total - 1) {
-                nextBtn.classList.add("hidden");
-                submitBtn.classList.remove("hidden");
-            } else {
-                nextBtn.classList.remove("hidden");
-                submitBtn.classList.add("hidden");
-            }
+            mount.appendChild(optionsList);
+            document.getElementById("prevBtn").disabled = currentIndex === 0;
+            document.getElementById("nextBtn").disabled = currentIndex === total - 1;
         }
 
-        function goToPreviousQuestion() {
-            if (!isQuizActive || currentQuestionIndex <= 0) return;
-            currentQuestionIndex -= 1;
-            renderCurrentQuestion();
-            resetQuestionTimer();
+        function navigateQuestion(delta) {
+            if (!quizActive) return;
+            const nextIdx = currentIndex + delta;
+            if (nextIdx < 0 || nextIdx >= QUIZ_ITEMS.length) return;
+            currentIndex = nextIdx;
+            renderQuestionView();
         }
 
-        function goToNextQuestion() {
-            if (!isQuizActive || currentQuestionIndex >= QUIZ_QUESTIONS.length - 1) return;
-            currentQuestionIndex += 1;
-            renderCurrentQuestion();
-            resetQuestionTimer();
-        }
+        async function submitQuiz(reasonText) {
+            if (!quizActive) return;
+            clearInterval(overallTimerId);
+            quizActive = false;
 
-        async function finalizeQuiz(finalStatus) {
-            if (!isQuizActive) return;
-            clearInterval(timerInterval);
-            isQuizActive = false;
+            const privacyScreen = document.getElementById("privacyScreen");
+            privacyScreen.classList.add("hidden");
+            privacyScreen.classList.remove("flex");
 
             let score = 0;
-            QUIZ_QUESTIONS.forEach((q, idx) => {
-                if (selectedAnswers[idx] === q.correctIndex) {
+            QUIZ_ITEMS.forEach((q, idx) => {
+                if (userChoices[idx] === q.correctIndex) {
                     score += 1;
                 }
             });
 
-            const mount = document.getElementById("protectedQuestionMount");
-            if (mount) mount.innerHTML = "";
+            registerLock(currentStudent);
 
-            const syncMsg = await upsertSubmission({
-                score: `${score} / ${QUIZ_QUESTIONS.length}`,
-                status: finalStatus
-            });
+            const record = {
+                timestamp: new Date().toLocaleString(),
+                name: currentStudent.name,
+                rollNo: currentStudent.rollNo,
+                email: currentStudent.email,
+                score: `${score} / ${QUIZ_ITEMS.length}`
+            };
 
-            setDeviceLock(activeStudent, finalStatus);
+            const existingSubs = loadSubmissions();
+            const emailKey = (record.email || "").trim().toLowerCase();
+            const rollKey = (record.rollNo || "").trim().toLowerCase();
+            const foundIdx = existingSubs.findIndex(item =>
+                (emailKey && (item.email || "").trim().toLowerCase() === emailKey) ||
+                (rollKey && (item.rollNo || "").trim().toLowerCase() === rollKey)
+            );
+            if (foundIdx >= 0) {
+                existingSubs[foundIdx] = record;
+            } else {
+                existingSubs.push(record);
+            }
+            saveSubmissions(existingSubs);
 
+            document.getElementById("activeQuestionMount").innerHTML = "";
             document.getElementById("quizView").classList.add("hidden");
             document.getElementById("resultView").classList.remove("hidden");
 
-            document.getElementById("resName").textContent = activeStudent.name;
-            document.getElementById("resRoll").textContent = activeStudent.rollNo;
-            document.getElementById("resEmail").textContent = activeStudent.email;
-            document.getElementById("resScore").textContent = `${score} / ${QUIZ_QUESTIONS.length}`;
-            document.getElementById("resSyncStatus").textContent = syncMsg;
+            document.getElementById("submissionHeading").textContent = reasonText || "Quiz Submitted";
+            document.getElementById("finalScoreText").textContent = `${score} / ${QUIZ_ITEMS.length}`;
+            document.getElementById("summaryName").textContent = record.name;
+            document.getElementById("summaryRoll").textContent = record.rollNo;
+            document.getElementById("summaryEmail").textContent = record.email;
+
+            renderAnswerKeyWithReasons(userChoices);
+
+            const syncBanner = document.getElementById("syncFeedbackBanner");
+            const scriptUrl = getAppsScriptUrl();
+            if (!scriptUrl) {
+                syncBanner.textContent = "Saved locally in browser. Add Google Apps Script Web App URL in Admin to sync with Google Sheet.";
+                return;
+            }
+
+            syncBanner.textContent = "Sending submission to Google Sheet...";
+            try {
+                await fetch(scriptUrl, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(record)
+                });
+                syncBanner.textContent = "Submitted and sent to Google Sheet (Result).";
+            } catch (err) {
+                syncBanner.textContent = "Saved locally in browser; could not reach Google Sheet endpoint.";
+            }
+        }
+
+        function renderAnswerKeyWithReasons(chosenArray) {
+            const container = document.getElementById("answerKeyContainer");
+            container.innerHTML = "";
+
+            QUIZ_ITEMS.forEach((item, idx) => {
+                const chosenIdx = chosenArray[idx];
+                const isCorrect = chosenIdx === item.correctIndex;
+                const chosenText = chosenIdx !== null && item.options[chosenIdx] !== undefined
+                    ? item.options[chosenIdx]
+                    : "Not Answered";
+                const correctText = item.options[item.correctIndex];
+
+                const card = document.createElement("div");
+                card.className = isCorrect
+                    ? "rounded-xl border border-emerald-700/30 bg-[#fffbeb] p-4 space-y-2"
+                    : "rounded-xl border border-red-200 bg-red-50/50 p-4 space-y-2";
+
+                const topRow = document.createElement("div");
+                topRow.className = "flex items-start justify-between gap-3";
+
+                const qLabel = document.createElement("div");
+                qLabel.className = "text-sm font-extrabold text-[#111827]";
+                qLabel.textContent = `${idx + 1}. ${item.question}`;
+
+                const statusTag = document.createElement("span");
+                statusTag.className = isCorrect
+                    ? "shrink-0 text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#064e3b]"
+                    : "shrink-0 text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-red-100 text-red-800";
+                statusTag.textContent = isCorrect ? "Correct" : "Incorrect";
+
+                topRow.appendChild(qLabel);
+                topRow.appendChild(statusTag);
+                card.appendChild(topRow);
+
+                const yourAns = document.createElement("div");
+                yourAns.className = "text-xs sm:text-sm text-slate-700";
+                yourAns.innerHTML = `<span class="font-bold">Your Answer:</span> `;
+                const yourVal = document.createElement("span");
+                yourVal.textContent = chosenText;
+                yourAns.appendChild(yourVal);
+                card.appendChild(yourAns);
+
+                const rightAns = document.createElement("div");
+                rightAns.className = "text-xs sm:text-sm text-[#111827]";
+                rightAns.innerHTML = `<span class="font-bold text-[#047857]">Correct Answer:</span> `;
+                const rightVal = document.createElement("span");
+                rightVal.className = "font-semibold";
+                rightVal.textContent = correctText;
+                rightAns.appendChild(rightVal);
+                card.appendChild(rightAns);
+
+                const whyBox = document.createElement("div");
+                whyBox.className = "text-xs sm:text-sm text-[#111827] bg-white border border-emerald-900/10 rounded-lg px-3 py-2";
+                whyBox.textContent = item.reason;
+                card.appendChild(whyBox);
+
+                container.appendChild(card);
+            });
         }
 
         /* =====================================================================
-           4. SILENT ACTIVE SECURITY (COPY/SELECT BLOCK + INSTANT WIPE & BLACKOUT)
+           4. SILENT SECURITY ENFORCEMENT & BACK AUTO-SUBMIT
            ===================================================================== */
-        function wipeAndLockOnViolation(titleText, reasonText) {
-            if (!isQuizActive) return;
+        function triggerSilentPrivacyWipe(titleMsg, detailMsg) {
+            if (!quizActive) return;
 
-            clearInterval(timerInterval);
-            isQuizActive = false;
-
-            // Immediately wipe displayed question content from the DOM
-            const mount = document.getElementById("protectedQuestionMount");
+            // Wipe active question DOM immediately so nothing remains visible in background
+            const mount = document.getElementById("activeQuestionMount");
             if (mount) {
                 mount.innerHTML = "";
             }
-            selectedAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
 
-            upsertSubmission({
-                status: "Locked / Exited"
-            });
-            setDeviceLock(activeStudent, "Locked / Exited");
+            document.getElementById("privacyScreenTitle").textContent = titleMsg;
+            document.getElementById("privacyScreenMessage").textContent = detailMsg;
 
-            document.getElementById("quizView").classList.add("hidden");
-            document.getElementById("privacyTitle").textContent = titleText;
-            document.getElementById("privacyReason").textContent = reasonText;
-
-            const curtain = document.getElementById("privacyCurtain");
-            curtain.classList.remove("hidden");
-            curtain.classList.add("flex");
+            const screen = document.getElementById("privacyScreen");
+            screen.classList.remove("hidden");
+            screen.classList.add("flex");
         }
 
-        function returnToEntryForm() {
-            clearInterval(timerInterval);
-            isQuizActive = false;
-
-            const curtain = document.getElementById("privacyCurtain");
-            curtain.classList.add("hidden");
-            curtain.classList.remove("flex");
-
-            const mount = document.getElementById("protectedQuestionMount");
-            if (mount) mount.innerHTML = "";
-
-            document.getElementById("quizView").classList.add("hidden");
-            document.getElementById("resultView").classList.add("hidden");
-            document.getElementById("entryView").classList.remove("hidden");
-            document.getElementById("entryForm").reset();
-            refreshEntryLockMessage();
+        function resumeActiveQuestionView() {
+            if (!quizActive) return;
+            const screen = document.getElementById("privacyScreen");
+            screen.classList.add("hidden");
+            screen.classList.remove("flex");
+            renderQuestionView();
         }
 
-        function refreshEntryLockMessage() {
-            const errorBox = document.getElementById("entryErrorAlert");
-            const lockInfo = findLockedRecord("", "");
-            if (lockInfo) {
-                errorBox.textContent = `A previous attempt (${lockInfo.status}) is already locked on this browser for ${lockInfo.name || lockInfo.rollNo}.`;
-                errorBox.classList.remove("hidden");
-            } else {
-                errorBox.classList.add("hidden");
-            }
-        }
-
-        // Block text selection start
+        // Prevent text selection outside inputs/admin/answer-key
         document.addEventListener("selectstart", function (e) {
-            const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+            const target = e.target;
+            if (!target) return;
+            const tag = target.tagName ? target.tagName.toLowerCase() : "";
             if (tag === "input" || tag === "textarea" || tag === "select") return;
+            if (target.closest && (target.closest("#adminDashboardModal") || target.closest("#adminLoginModal") || target.closest("#answerKeyContainer"))) {
+                return;
+            }
             e.preventDefault();
         });
 
-        // Block copy, cut, paste, and right-click context menu
+        // Silently block copy, cut, paste, and right-click context menu
         ["copy", "cut", "paste", "contextmenu"].forEach(evtName => {
             document.addEventListener(evtName, function (e) {
-                const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+                const target = e.target;
+                const tag = target && target.tagName ? target.tagName.toLowerCase() : "";
                 if (evtName === "paste" && (tag === "input" || tag === "textarea")) return;
+                if (target && target.closest && (target.closest("#adminDashboardModal") || target.closest("#adminLoginModal"))) {
+                    return;
+                }
                 e.preventDefault();
             });
         });
 
-        // Block DevTools shortcuts and wipe + blackout on PrintScreen
+        // Block common inspect/copy shortcuts and trigger silent wipe on PrintScreen
         document.addEventListener("keydown", function (e) {
             const key = (e.key || "").toLowerCase();
-            const isDevToolsCombo =
+            const isBlockedShortcut =
                 e.key === "F12" ||
                 (e.ctrlKey && e.shiftKey && ["i", "j", "c", "k"].includes(key)) ||
                 (e.metaKey && e.altKey && ["i", "j", "c"].includes(key)) ||
                 (e.ctrlKey && ["u", "s", "p", "c", "x"].includes(key));
 
-            if (isDevToolsCombo) {
+            if (isBlockedShortcut && quizActive) {
                 e.preventDefault();
             }
 
             if (e.key === "PrintScreen" || key === "printscreen") {
                 e.preventDefault();
-                wipeAndLockOnViolation(
-                    "Screen Capture Detected",
-                    "Question content has been cleared and your session is locked."
-                );
+                if (quizActive) {
+                    triggerSilentPrivacyWipe(
+                        "Screen Capture Detected",
+                        "Active question content has been cleared."
+                    );
+                }
             }
         });
 
-        // Wipe and show black screen when navigating back (popstate)
+        // Auto-submit immediately and show Answer Key on Back button navigation
         window.addEventListener("popstate", function () {
-            if (isQuizActive) {
-                wipeAndLockOnViolation(
-                    "Navigation Detected",
-                    "Going back cleared the questions and locked your attempt."
-                );
+            if (quizActive) {
+                submitQuiz("Auto-Submitted on Back");
             }
         });
 
-        // Wipe and show black screen when switching tabs/apps (visibilitychange)
+        // Silent wipe on tab switch or window blur
         document.addEventListener("visibilitychange", function () {
-            if (document.hidden && isQuizActive) {
-                wipeAndLockOnViolation(
-                    "Tab / App Switch Detected",
-                    "Leaving the quiz screen cleared the questions and locked your attempt."
+            if (document.hidden && quizActive) {
+                triggerSilentPrivacyWipe(
+                    "Tab Switch Detected",
+                    "Active question content was cleared while away from the quiz tab."
                 );
             }
         });
 
-        // Wipe and show black screen when window loses focus (blur)
         window.addEventListener("blur", function () {
-            if (isQuizActive) {
-                wipeAndLockOnViolation(
+            if (quizActive) {
+                triggerSilentPrivacyWipe(
                     "Window Focus Lost",
-                    "Switching away from the quiz window cleared the questions and locked your attempt."
+                    "Active question content was cleared when the window lost focus."
                 );
             }
         });
 
         /* =====================================================================
-           5. ADMIN DASHBOARD (PASSCODE: bca2026) & CLOUD / EXPORT / IMPORT
+           5. ADMIN PANEL (PASSCODE: bca2026) & SHEET SYNC
            ===================================================================== */
-        function openAdminModal() {
+        function openAdminLoginModal() {
             document.getElementById("adminPasscodeInput").value = "";
-            document.getElementById("adminLoginError").classList.add("hidden");
+            document.getElementById("adminPasscodeError").classList.add("hidden");
             document.getElementById("adminLoginModal").classList.remove("hidden");
             setTimeout(() => document.getElementById("adminPasscodeInput").focus(), 40);
         }
@@ -1098,338 +1131,201 @@
             document.getElementById("adminLoginModal").classList.add("hidden");
         }
 
-        function verifyAdminPasscode(event) {
+        function verifyAdminLogin(event) {
             event.preventDefault();
             const entered = document.getElementById("adminPasscodeInput").value.trim();
             if (entered === ADMIN_PASSCODE) {
                 closeAdminLoginModal();
                 openAdminDashboard();
             } else {
-                document.getElementById("adminLoginError").classList.remove("hidden");
+                document.getElementById("adminPasscodeError").classList.remove("hidden");
             }
         }
 
         function openAdminDashboard() {
-            document.getElementById("webhookUrlInput").value = readWebhookUrl();
-            updateWebhookBadge();
-            renderAdminTable();
+            document.getElementById("appsScriptUrlInput").value = getAppsScriptUrl();
+            document.getElementById("sheetSyncStatusLabel").textContent = getAppsScriptUrl() ? "URL configured" : "No URL set";
+            renderAdminSubmissionsTable();
             document.getElementById("adminDashboardModal").classList.remove("hidden");
         }
 
         function closeAdminDashboard() {
-            clearConfirmPending = false;
-            document.getElementById("clearAllRecordsBtn").textContent = "Clear Records";
+            clearLocalConfirmArmed = false;
+            document.getElementById("clearLocalRecordsBtn").textContent = "Clear Local Records";
             document.getElementById("adminDashboardModal").classList.add("hidden");
         }
 
-        function saveWebhookUrl() {
-            const val = document.getElementById("webhookUrlInput").value.trim();
-            writeWebhookUrl(val);
-            updateWebhookBadge();
+        function saveAppsScriptUrl() {
+            const val = document.getElementById("appsScriptUrlInput").value.trim();
+            setAppsScriptUrl(val);
+            document.getElementById("sheetSyncStatusLabel").textContent = val ? "URL saved" : "URL cleared";
             if (val) {
-                syncFromCloudEndpoint();
+                syncSubmissionsFromSheet();
             }
         }
 
-        function updateWebhookBadge() {
-            const url = readWebhookUrl();
-            const badge = document.getElementById("webhookStatusBadge");
-            if (url) {
-                badge.textContent = "Cloud sync URL configured";
-                badge.className = "text-xs font-bold text-teal-700";
-            } else {
-                badge.textContent = "Local browser storage active";
-                badge.className = "text-xs font-semibold text-slate-500";
-            }
-        }
+        async function syncSubmissionsFromSheet() {
+            const url = getAppsScriptUrl();
+            const statusLabel = document.getElementById("sheetSyncStatusLabel");
 
-        async function syncFromCloudEndpoint() {
-            const url = readWebhookUrl();
             if (!url) {
-                renderAdminTable();
+                statusLabel.textContent = "No URL configured";
+                renderAdminSubmissionsTable();
                 return;
             }
 
-            const badge = document.getElementById("webhookStatusBadge");
-            badge.textContent = "Syncing with cloud...";
-            badge.className = "text-xs font-bold text-indigo-700";
-
+            statusLabel.textContent = "Syncing from sheet...";
             try {
-                const res = await fetch(url, { method: "GET" });
-                const data = await res.json();
-                const remoteList = Array.isArray(data) ? data : (Array.isArray(data.records) ? data.records : []);
+                const resp = await fetch(url, { method: "GET" });
+                const payload = await resp.json();
+                const remoteRows = Array.isArray(payload)
+                    ? payload
+                    : (Array.isArray(payload.submissions) ? payload.submissions : []);
 
-                if (remoteList.length > 0) {
-                    const localList = readRecords();
-                    const map = new Map();
+                const mergedMap = new Map();
+                loadSubmissions().forEach(r => {
+                    const key = `${(r.email || "").trim().toLowerCase()}|${(r.rollNo || "").trim().toLowerCase()}`;
+                    mergedMap.set(key, r);
+                });
 
-                    localList.forEach(item => {
-                        const key = ((item.rollNo || "") + "|" + (item.email || "")).toLowerCase();
-                        map.set(key, item);
-                    });
+                remoteRows.forEach(r => {
+                    const normalized = {
+                        timestamp: r.timestamp || "",
+                        name: r.name || "",
+                        rollNo: r.rollNo || "",
+                        email: r.email || "",
+                        score: r.score !== undefined && r.score !== null ? String(r.score) : ""
+                    };
+                    const key = `${(normalized.email || "").trim().toLowerCase()}|${(normalized.rollNo || "").trim().toLowerCase()}`;
+                    mergedMap.set(key, normalized);
+                });
 
-                    remoteList.forEach(item => {
-                        const key = ((item.rollNo || "") + "|" + (item.email || "")).toLowerCase();
-                        map.set(key, { ...map.get(key), ...item });
-                    });
-
-                    writeRecords(Array.from(map.values()));
-                }
-
-                badge.textContent = "Synced with cloud";
-                badge.className = "text-xs font-bold text-teal-700";
+                saveSubmissions(Array.from(mergedMap.values()));
+                statusLabel.textContent = "Synced with Google Sheet";
             } catch (err) {
-                badge.textContent = "Cloud fetch unavailable (showing saved records)";
-                badge.className = "text-xs font-semibold text-amber-700";
+                statusLabel.textContent = "Showing local records (sheet fetch failed)";
             }
 
-            renderAdminTable();
+            renderAdminSubmissionsTable();
         }
 
-        function setAdminFilter(filterName) {
-            activeAdminFilter = filterName;
-
-            const map = {
-                "all": "filterBtnAll",
-                "Completed": "filterBtnCompleted",
-                "In Progress": "filterBtnProgress",
-                "Locked": "filterBtnLocked"
-            };
-
-            Object.entries(map).forEach(([key, btnId]) => {
-                const btn = document.getElementById(btnId);
-                if (key === filterName) {
-                    btn.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-[#312e81] text-white cursor-pointer";
-                } else {
-                    btn.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
-                }
-            });
-
-            renderAdminTable();
-        }
-
-        function renderAdminTable() {
-            const allRecords = readRecords();
-            const query = (document.getElementById("adminSearchInput").value || "").trim().toLowerCase();
-
-            const completedList = allRecords.filter(r => r.status === "Completed");
-            const activeList = allRecords.filter(r => r.status === "In Progress");
-            const lockedList = allRecords.filter(r => r.status === "Locked / Exited");
-
-            document.getElementById("statTotalCount").textContent = String(allRecords.length);
-            document.getElementById("statCompletedCount").textContent = String(completedList.length);
-            document.getElementById("statActiveCount").textContent = String(activeList.length);
-            document.getElementById("statLockedCount").textContent = String(lockedList.length);
-
-            let filtered = allRecords;
-            if (activeAdminFilter === "Completed") {
-                filtered = completedList;
-            } else if (activeAdminFilter === "In Progress") {
-                filtered = activeList;
-            } else if (activeAdminFilter === "Locked") {
-                filtered = lockedList;
-            }
-
-            if (query) {
-                filtered = filtered.filter(r =>
-                    (r.name || "").toLowerCase().includes(query) ||
-                    (r.rollNo || "").toLowerCase().includes(query) ||
-                    (r.email || "").toLowerCase().includes(query)
-                );
-            }
-
-            const tbody = document.getElementById("adminSubmissionsBody");
+        function renderAdminSubmissionsTable() {
+            const rows = loadSubmissions();
+            const tbody = document.getElementById("adminSubmissionsTableBody");
             tbody.innerHTML = "";
 
-            if (filtered.length === 0) {
-                const emptyRow = document.createElement("tr");
-                const emptyCell = document.createElement("td");
-                emptyCell.colSpan = 7;
-                emptyCell.className = "py-8 px-4 text-center text-slate-500 font-medium";
-                emptyCell.textContent = "No student records to display yet.";
-                emptyRow.appendChild(emptyCell);
-                tbody.appendChild(emptyRow);
+            if (rows.length === 0) {
+                const tr = document.createElement("tr");
+                const td = document.createElement("td");
+                td.colSpan = 6;
+                td.className = "py-8 px-4 text-center text-stone-500 font-medium";
+                td.textContent = "No submissions recorded yet.";
+                tr.appendChild(td);
+                tbody.appendChild(tr);
                 return;
             }
 
-            filtered.forEach((rec) => {
+            rows.forEach(row => {
                 const tr = document.createElement("tr");
 
+                const tdTime = document.createElement("td");
+                tdTime.className = "py-3 px-4 text-xs text-stone-600";
+                tdTime.textContent = row.timestamp || "-";
+
                 const tdName = document.createElement("td");
-                tdName.className = "py-3 px-4 font-semibold text-slate-900";
-                tdName.textContent = rec.name || "-";
+                tdName.className = "py-3 px-4 font-semibold text-stone-900";
+                tdName.textContent = row.name || "-";
 
                 const tdRoll = document.createElement("td");
-                tdRoll.className = "py-3 px-4 font-mono font-bold text-slate-800";
-                tdRoll.textContent = rec.rollNo || "-";
+                tdRoll.className = "py-3 px-4 font-mono font-bold text-stone-800";
+                tdRoll.textContent = row.rollNo || "-";
 
                 const tdEmail = document.createElement("td");
                 tdEmail.className = "py-3 px-4 text-slate-700 break-all";
-                tdEmail.textContent = rec.email || "-";
+                tdEmail.textContent = row.email || "-";
 
                 const tdScore = document.createElement("td");
-                tdScore.className = "py-3 px-4 font-extrabold text-[#312e81]";
-                tdScore.textContent = rec.score !== undefined && rec.score !== null ? String(rec.score) : "-";
-
-                const tdStatus = document.createElement("td");
-                tdStatus.className = "py-3 px-4";
-                const badge = document.createElement("span");
-                if (rec.status === "Completed") {
-                    badge.className = "inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-teal-50 text-teal-800 border border-teal-200";
-                } else if (rec.status === "In Progress") {
-                    badge.className = "inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-800 border border-indigo-200";
-                } else {
-                    badge.className = "inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-red-50 text-red-700 border border-red-200";
-                }
-                badge.textContent = rec.status || "Unknown";
-                tdStatus.appendChild(badge);
-
-                const tdTime = document.createElement("td");
-                tdTime.className = "py-3 px-4 text-xs text-slate-500";
-                tdTime.textContent = rec.timestamp || "-";
+                tdScore.className = "py-3 px-4 font-extrabold text-[#047857]";
+                tdScore.textContent = row.score || "-";
 
                 const tdAction = document.createElement("td");
                 tdAction.className = "py-3 px-4 text-right";
-                const resetBtn = document.createElement("button");
-                resetBtn.type = "button";
-                resetBtn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition cursor-pointer";
-                resetBtn.textContent = "Reset";
-                resetBtn.addEventListener("click", () => resetSingleStudent(rec.rollNo, rec.email));
-                tdAction.appendChild(resetBtn);
+                const unlockBtn = document.createElement("button");
+                unlockBtn.type = "button";
+                unlockBtn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-[#fffbeb] hover:bg-emerald-50 text-[#064e3b] border border-emerald-900/15 transition cursor-pointer";
+                unlockBtn.textContent = "Reset";
+                unlockBtn.addEventListener("click", () => resetStudentLockAndRecord(row.email, row.rollNo));
+                tdAction.appendChild(unlockBtn);
 
+                tr.appendChild(tdTime);
                 tr.appendChild(tdName);
                 tr.appendChild(tdRoll);
                 tr.appendChild(tdEmail);
                 tr.appendChild(tdScore);
-                tr.appendChild(tdStatus);
-                tr.appendChild(tdTime);
                 tr.appendChild(tdAction);
 
                 tbody.appendChild(tr);
             });
         }
 
-        function resetSingleStudent(rollNo, email) {
-            const rKey = (rollNo || "").trim().toLowerCase();
-            const eKey = (email || "").trim().toLowerCase();
+        function resetStudentLockAndRecord(email, rollNo) {
+            const normEmail = (email || "").trim().toLowerCase();
+            const normRoll = (rollNo || "").trim().toLowerCase();
 
-            const remaining = readRecords().filter(item => {
-                const itemRoll = (item.rollNo || "").trim().toLowerCase();
-                const itemEmail = (item.email || "").trim().toLowerCase();
-                const matchRoll = rKey && itemRoll === rKey;
-                const matchEmail = eKey && itemEmail === eKey;
-                return !(matchRoll || matchEmail);
+            const filteredSubs = loadSubmissions().filter(item => {
+                const emailHit = normEmail && (item.email || "").trim().toLowerCase() === normEmail;
+                const rollHit = normRoll && (item.rollNo || "").trim().toLowerCase() === normRoll;
+                return !(emailHit || rollHit);
             });
 
-            writeRecords(remaining);
-            clearDeviceLockIfMatching(rollNo, email);
-            refreshEntryLockMessage();
-            renderAdminTable();
+            saveSubmissions(filteredSubs);
+            removeLockForStudent(email, rollNo);
+            renderAdminSubmissionsTable();
         }
 
-        function handleClearAllRecords() {
-            const btn = document.getElementById("clearAllRecordsBtn");
-            if (!clearConfirmPending) {
-                clearConfirmPending = true;
+        function clearAllLocalRecords() {
+            const btn = document.getElementById("clearLocalRecordsBtn");
+            if (!clearLocalConfirmArmed) {
+                clearLocalConfirmArmed = true;
                 btn.textContent = "Confirm Clear?";
                 setTimeout(() => {
-                    if (clearConfirmPending) {
-                        clearConfirmPending = false;
-                        btn.textContent = "Clear Records";
+                    if (clearLocalConfirmArmed) {
+                        clearLocalConfirmArmed = false;
+                        btn.textContent = "Clear Local Records";
                     }
                 }, 3500);
                 return;
             }
 
-            clearConfirmPending = false;
-            btn.textContent = "Clear Records";
-            writeRecords([]);
-            clearDeviceLockIfMatching("", "");
-            refreshEntryLockMessage();
-            renderAdminTable();
+            clearLocalConfirmArmed = false;
+            btn.textContent = "Clear Local Records";
+            saveSubmissions([]);
+            saveLocks([]);
+            removeLockForStudent("", "");
+            renderAdminSubmissionsTable();
         }
 
-        function exportRecordsCsv() {
-            const rows = readRecords();
-            const headers = ["Name", "Roll No", "Email ID", "Score", "Status", "Timestamp"];
-            const csvLines = [headers.map(h => `"${h}"`).join(",")];
+        function downloadSubmissionsCsv() {
+            const rows = loadSubmissions();
+            const headers = ["Timestamp", "Name", "Roll No", "Email", "Score"];
+            const lines = [headers.map(h => `"${h}"`).join(",")];
 
             rows.forEach(r => {
-                const cols = [
-                    r.name || "",
-                    r.rollNo || "",
-                    r.email || "",
-                    r.score !== undefined && r.score !== null ? String(r.score) : "",
-                    r.status || "",
-                    r.timestamp || ""
-                ].map(v => `"${String(v).replace(/"/g, '""')}"`);
-                csvLines.push(cols.join(","));
+                const vals = [r.timestamp || "", r.name || "", r.rollNo || "", r.email || "", r.score || ""]
+                    .map(v => `"${String(v).replace(/"/g, '""')}"`);
+                lines.push(vals.join(","));
             });
 
-            const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
             const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = "BCA-Fourth-Semester-IT-and-Web-Submissions.csv";
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "BCA-Fourth-Semester-IT-and-Web-Result.csv";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
             URL.revokeObjectURL(url);
         }
-
-        function exportRecordsJson() {
-            const payload = {
-                course: "BCA Fourth Semester in IT and Web",
-                exportedAt: new Date().toISOString(),
-                records: readRecords()
-            };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = "BCA-Fourth-Semester-IT-and-Web-Backup.json";
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-        }
-
-        function importRecordsJson(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                try {
-                    const parsed = JSON.parse(e.target.result);
-                    const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.records) ? parsed.records : []);
-                    if (incoming.length === 0) return;
-
-                    const mergedMap = new Map();
-                    readRecords().forEach(item => {
-                        const key = ((item.rollNo || "") + "|" + (item.email || "")).toLowerCase();
-                        mergedMap.set(key, item);
-                    });
-                    incoming.forEach(item => {
-                        if (!item || (!item.rollNo && !item.email && !item.name)) return;
-                        const key = ((item.rollNo || "") + "|" + (item.email || "")).toLowerCase();
-                        mergedMap.set(key, { ...mergedMap.get(key), ...item });
-                    });
-
-                    writeRecords(Array.from(mergedMap.values()));
-                    refreshEntryLockMessage();
-                    renderAdminTable();
-                } catch (err) {
-                    // Invalid JSON file ignored cleanly
-                }
-            };
-            reader.readAsText(file);
-            event.target.value = "";
-        }
-
-        window.addEventListener("DOMContentLoaded", function () {
-            refreshEntryLockMessage();
-        });
     </script>
 </body>
 </html>
